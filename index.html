@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehul Thakar — QA Automation Engineer &amp; System Administrator</title>
+<meta name="description" content="Mehul Thakar is a QA Automation Engineer and System Administrator in Brampton, Ontario, specializing in Playwright, TestComplete, CI/CD, Windows Server, Linux, virtualization, and Wazuh SIEM/XDR.">
+<meta name="author" content="Mehul Thakar">
+<meta property="og:title" content="Mehul Thakar — QA Automation Engineer &amp; System Administrator">
+<meta property="og:description" content="Playwright &amp; TestComplete automation, CI/CD quality gates, Windows Server, Linux, Hyper-V/VMware, and Wazuh SIEM/XDR.">
+<meta property="og:type" content="profile">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mehul Thakar","jobTitle":"QA Automation Engineer and System Administrator","email":"mailto:thakarmjt@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Brampton","addressRegion":"ON","addressCountry":"CA"},"url":"https://jtmehul.github.io","sameAs":["https://github.com/jtmehul","https://www.linkedin.com/in/mehul-thakar/"]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EMT%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f6f7f9; --surface:#ffffff; --surface-2:#eef4f3;
+    --text:#14201f; --muted:#5b6b68; --line:#dce5e2;
+    --accent:#0f766e; --accent-2:#0b4f4a; --accent-soft:#d9efec;
+    --gold:#c08a2d; --nav:rgba(246,247,249,.88);
+    --shadow:0 18px 45px rgba(15,60,55,.10);
+    --radius:18px;
+  }
+  [data-theme="dark"]{
+    --bg:#0d1514; --surface:#15201e; --surface-2:#1a2926;
+    --text:#edf5f3; --muted:#a7bab5; --line:#263a36;
+    --accent:#2dd4bf; --accent-2:#5eead4; --accent-soft:#123b36;
+    --gold:#e3b45c; --nav:rgba(13,21,20,.88);
+    --shadow:0 18px 45px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.65; -webkit-font-smoothing:antialiased;
+    transition:background .25s ease,color .25s ease;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1120px,calc(100% - 40px)); margin-inline:auto}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--nav); backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
+  .brand{display:flex; align-items:center; gap:12px; color:var(--text); font-weight:800; letter-spacing:-.02em}
+  .brand:hover{text-decoration:none}
+  .monogram{
+    width:42px; height:42px; border-radius:12px; display:grid; place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#fff; font-size:15px;
+  }
+  [data-theme="dark"] .monogram{color:#06231f}
+  .brand small{display:block; font-weight:600; color:var(--muted); font-size:12px; letter-spacing:.02em}
+  nav.links{display:flex; align-items:center; gap:22px; font-size:14.5px; font-weight:600}
+  nav.links a{color:var(--muted)}
+  nav.links a:hover{color:var(--text); text-decoration:none}
+  .icon-btn{
+    border:1px solid var(--line); background:var(--surface); color:var(--text);
+    width:40px; height:40px; border-radius:12px; cursor:pointer; font-size:17px; line-height:1;
+  }
+  .icon-btn:hover{border-color:var(--accent)}
+  @media(max-width:760px){ nav.links a{display:none} }
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative; overflow:hidden; padding:76px 0 58px}
+  .hero::before{
+    content:""; position:absolute; inset:-40% -10% auto auto; width:560px; height:560px;
+    background:radial-gradient(circle,var(--accent-soft) 0%,transparent 65%);
+    pointer-events:none;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; padding:6px 14px;
+    border:1px solid var(--line); border-radius:999px; background:var(--surface);
+    font-size:13px; font-weight:700; color:var(--accent-2);
+  }
+  .dot{width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+  h1{
+    font-size:clamp(42px,7vw,72px); line-height:1.04; letter-spacing:-.035em;
+    margin:22px 0 10px; max-width:14ch;
+  }
+  h1 .grad{
+    background:linear-gradient(92deg,var(--accent),var(--gold));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .role{font-size:clamp(19px,2.6vw,25px); font-weight:700; color:var(--accent-2); margin:0 0 16px}
+  .lede{font-size:17.5px; color:var(--muted); max-width:68ch; margin:0}
+  .cta{display:flex; flex-wrap:wrap; gap:12px; margin-top:30px}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px; padding:13px 22px; border-radius:14px;
+    font-weight:700; font-size:15px; border:1px solid transparent; cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{text-decoration:none; transform:translateY(-2px)}
+  .btn-primary{background:var(--accent); color:#fff; box-shadow:0 12px 26px rgba(15,118,110,.28)}
+  [data-theme="dark"] .btn-primary{color:#06231f}
+  .btn-ghost{background:var(--surface); color:var(--text); border-color:var(--line)}
+  .btn svg{width:17px; height:17px; flex:none}
+  .meta{display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:28px; color:var(--muted); font-size:14.5px; font-weight:600}
+  .meta span{display:inline-flex; align-items:center; gap:7px}
+  .meta svg{width:16px; height:16px; color:var(--accent)}
+
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:48px}
+  .stat{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+  .stat b{display:block; font-size:32px; letter-spacing:-.03em; color:var(--accent-2); line-height:1.1}
+  .stat span{font-size:13.5px; color:var(--muted); font-weight:600}
+  @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:460px){.stats{grid-template-columns:1fr}}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0 8px}
+  .kicker{font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin:0 0 8px}
+  h2{font-size:clamp(28px,4vw,38px); letter-spacing:-.03em; margin:0 0 12px; line-height:1.15}
+  .section-lede{color:var(--muted); max-width:70ch; margin:0 0 28px}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:28px; box-shadow:var(--shadow)}
+
+  .about-grid{display:grid; grid-template-columns:1.6fr 1fr; gap:16px}
+  @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+  .about-grid p{margin:0 0 14px; color:var(--muted)}
+  .about-grid p:last-child{margin-bottom:0}
+  .about-grid strong{color:var(--text)}
+  .focus{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+  .focus li{display:flex; gap:12px; align-items:flex-start; font-size:15px}
+  .focus svg{width:20px; height:20px; color:var(--accent); flex:none; margin-top:3px}
+  .focus b{display:block}
+  .focus span{color:var(--muted); font-size:14px}
+
+  /* ---------- Skills tabs ---------- */
+  .tabs{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px}
+  .tab{
+    padding:10px 18px; border-radius:999px; border:1px solid var(--line);
+    background:var(--surface); color:var(--muted); font:inherit; font-weight:700; font-size:14.5px; cursor:pointer;
+  }
+  .tab[aria-selected="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+  [data-theme="dark"] .tab[aria-selected="true"]{color:#06231f}
+  .panel{display:none}
+  .panel.active{display:block; animation:fade .3s ease}
+  @keyframes fade{from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none}}
+  .skill-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media(max-width:860px){.skill-grid{grid-template-columns:1fr}}
+  .skill-card h3{margin:0 0 6px; font-size:17px; letter-spacing:-.01em}
+  .skill-card p{margin:0 0 16px; color:var(--muted); font-size:14.5px}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0; padding:0}
+  .chips li{
+    padding:6px 12px; border-radius:999px; background:var(--surface-2);
+    border:1px solid var(--line); font-size:13px; font-weight:650;
+  }
+
+  /* ---------- Timeline ---------- */
+  .timeline{position:relative; margin-top:8px; padding-left:30px}
+  .timeline::before{content:""; position:absolute; left:8px; top:8px; bottom:8px; width:2px; background:var(--line)}
+  .job{position:relative; padding:0 0 34px}
+  .job:last-child{padding-bottom:6px}
+  .job::before{
+    content:""; position:absolute; left:-30px; top:8px; width:18px; height:18px; border-radius:50%;
+    background:var(--bg); border:3px solid var(--accent);
+  }
+  .job-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 18px}
+  .job h3{margin:0; font-size:20px; letter-spacing:-.02em}
+  .when{
+    font-size:13px; font-weight:800; color:var(--accent-2); background:var(--accent-soft);
+    padding:4px 12px; border-radius:999px; white-space:nowrap;
+  }
+  .org{color:var(--muted); font-weight:650; margin:3px 0 12px; font-size:15px}
+  .job ul{margin:0; padding-left:20px; color:var(--muted); display:grid; gap:7px; max-width:88ch}
+  .job li::marker{color:var(--accent)}
+  .job strong{color:var(--text)}
+
+  /* ---------- Education / contact ---------- */
+  .edu-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+  @media(max-width:860px){.edu-grid{grid-template-columns:1fr}}
+  .edu .deg{font-weight:800; font-size:16.5px; letter-spacing:-.01em; margin:0 0 4px}
+  .edu .school{color:var(--muted); margin:0; font-size:14.5px}
+  .edu .yr{color:var(--accent-2); font-weight:800; font-size:13px; margin:12px 0 0}
+
+  .contact{
+    margin:64px 0 72px; border-radius:26px; padding:clamp(30px,5vw,52px);
+    background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:#fff;
+    box-shadow:var(--shadow);
+  }
+  [data-theme="dark"] .contact{color:#06231f}
+  .contact h2{margin-bottom:10px}
+  .contact p{margin:0 0 26px; max-width:62ch; opacity:.92}
+  .contact .btn-primary{background:#fff; color:var(--accent-2); box-shadow:none}
+  [data-theme="dark"] .contact .btn-primary{background:#06231f; color:#fff}
+  .contact .btn-ghost{background:transparent; color:inherit; border-color:currentColor}
+  footer{border-top:1px solid var(--line); padding:26px 0 38px; color:var(--muted); font-size:14px}
+  .foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px}
+
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .55s ease,transform .55s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none; transition:none}
+  }
+  :focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:6px}
+
+  /* ---------- Print / PDF ---------- */
+  @media print{
+    header,.cta,.tabs,.contact .cta,.no-print{display:none !important}
+    body{background:#fff; color:#111}
+    .hero{padding:24px 0 10px}
+    .hero::before{display:none}
+    section{padding:26px 0 0}
+    .card,.stat{box-shadow:none; break-inside:avoid}
+    .panel{display:block !important; margin-bottom:16px}
+    .reveal{opacity:1; transform:none}
+    .contact{background:#fff; color:#111; border:1px solid #ccc; margin:30px 0}
+    a{color:#111}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Mehul Thakar — home">
+      <span class="monogram" aria-hidden="true">MT</span>
+      <span>Mehul Thakar<small>QA Automation · Systems</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Based in Brampton, Ontario</span>
+      <h1>Mehul <span class="grad">Thakar</span></h1>
+      <p class="role">QA Automation Engineer &amp; System Administrator</p>
+      <p class="lede">
+        I build test automation that makes releases faster and safer — Playwright and TestComplete
+        frameworks wired straight into CI/CD — and I administer the systems underneath them:
+        Windows Server, Active Directory, Linux, virtualization, and Wazuh SIEM/XDR monitoring.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:thakarmjt@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          Email me
+        </a>
+        <button class="btn btn-ghost" type="button" onclick="window.print()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+          Download / print PDF
+        </button>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mehul-thakar/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24V8.16zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.41 0-2.78 1.88-2.78 3.82V23H8.34V8.16z"/></svg>
+          LinkedIn
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/jtmehul" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg>
+          GitHub
+        </a>
+      </div>
+      <div class="meta">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Brampton, ON, Canada
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          <a href="mailto:thakarmjt@gmail.com">thakarmjt@gmail.com</a>
+        </span>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b>40%</b><span>faster regression runs with a Playwright + TypeScript framework at UPS Canada</span></div>
+        <div class="stat"><b>500+</b><span>manual &amp; automated test scripts authored and executed at Ameya Cloud Solutions</span></div>
+        <div class="stat"><b>25%</b><span>less script maintenance through a shared TestComplete object repository</span></div>
+        <div class="stat"><b>Every PR</b><span>automated functional validation in GitHub Actions &amp; Jenkins pipelines</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about" class="wrap reveal">
+    <p class="kicker">About</p>
+    <h2>Quality engineering, from test code to the server room</h2>
+    <div class="about-grid">
+      <div class="card">
+        <p>
+          I'm a <strong>result-driven QA Automation Engineer and System Administrator</strong> who designs,
+          executes, and optimizes robust test automation frameworks for web and desktop applications,
+          alongside hands-on enterprise system administration.
+        </p>
+        <p>
+          My automation work centres on <strong>Playwright</strong> and <strong>TestComplete</strong>, integrated directly into
+          <strong>Jenkins</strong> and <strong>GitHub Actions</strong> CI/CD pipelines so quality checks run on every pull request —
+          not as an afterthought before release. On the systems side, I configure
+          <strong>Windows Server</strong> and <strong>Linux (Kali &amp; Fedora)</strong>, build virtualized environments on
+          <strong>Hyper-V and VMware</strong>, and monitor them with <strong>Wazuh SIEM/XDR</strong>.
+        </p>
+        <p>
+          I work comfortably in fast-paced <strong>Agile/Scrum</strong> teams — authoring test plans, sizing stories,
+          triaging defects with developers, and holding a clear definition of done — with a background in
+          ISO 9001:2015 quality audits and compliance reporting.
+        </p>
+      </div>
+      <div class="card">
+        <ul class="focus">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            <div><b>Automation first</b><span>End-to-end, API, and desktop UI suites that cut regression time and manual oversight.</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>
+            <div><b>Systems &amp; networks</b><span>Active Directory, Group Policy, DNS/DHCP, and Cisco LAN design and troubleshooting.</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/></svg>
+            <div><b>Security monitoring</b><span>Wazuh SIEM/XDR central stack with agents streaming endpoint telemetry to one dashboard.</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            <div><b>Release confidence</b><span>Defect triage, product-health tracking, and audit-grade reporting teams can act on.</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERTISE ================= -->
+  <section id="expertise" class="wrap reveal">
+    <p class="kicker">Expertise</p>
+    <h2>Technical skills</h2>
+    <p class="section-lede">Three connected disciplines: testing the software, running the infrastructure, and shipping both through automated pipelines.</p>
+
+    <div class="tabs" role="tablist" aria-label="Skill categories">
+      <button class="tab" role="tab" id="tab-qa" aria-controls="panel-qa" aria-selected="true" type="button">QA Automation &amp; Testing</button>
+      <button class="tab" role="tab" id="tab-sys" aria-controls="panel-sys" aria-selected="false" type="button">Systems, Networks &amp; Security</button>
+      <button class="tab" role="tab" id="tab-devops" aria-controls="panel-devops" aria-selected="false" type="button">CI/CD, APIs &amp; Tools</button>
+    </div>
+
+    <div class="panel active" id="panel-qa" role="tabpanel" aria-labelledby="tab-qa">
+      <div class="skill-grid">
+        <div class="card skill-card">
+          <h3>Automation frameworks</h3>
+          <p>Scalable end-to-end suites for web and complex desktop workflows.</p>
+          <ul class="chips"><li>Playwright</li><li>TestComplete</li><li>Selenium</li><li>TypeScript</li><li>JavaScript</li></ul>
+        </div>
+        <div class="card skill-card">
+          <h3>Testing practice</h3>
+          <p>Coverage planned around risk, from unit-adjacent checks to full regression.</p>
+          <ul class="chips"><li>Regression testing</li><li>BDD</li><li>TDD</li><li>Manual testing</li><li>Cross-browser testing</li><li>Test planning</li></ul>
+        </div>
+        <div class="card skill-card">
+          <h3>Quality &amp; compliance</h3>
+          <p>Audit experience that keeps quality processes honest and traceable.</p>
+          <ul class="chips"><li>ISO 9001:2015 audits</li><li>Quality Management Plans</li><li>Corrective action tracking</li><li>Compliance dashboards</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-sys" role="tabpanel" aria-labelledby="tab-sys">
+      <div class="skill-grid">
+        <div class="card skill-card">
+          <h3>System &amp; network administration</h3>
+          <p>Enterprise Windows and core network services, configured and troubleshot hands-on.</p>
+          <ul class="chips"><li>Windows Server</li><li>Active Directory</li><li>Group Policy</li><li>User permissions</li><li>DNS</li><li>DHCP</li><li>Cisco routers &amp; switches</li><li>LAN design</li></ul>
+        </div>
+        <div class="card skill-card">
+          <h3>Virtualization &amp; Linux</h3>
+          <p>Secure virtual labs and endpoints across platforms.</p>
+          <ul class="chips"><li>Hyper-V</li><li>VMware</li><li>Kali Linux</li><li>Fedora Linux</li></ul>
+        </div>
+        <div class="card skill-card">
+          <h3>Security monitoring</h3>
+          <p>Centralized visibility into cross-platform events, logs, and configurations.</p>
+          <ul class="chips"><li>Wazuh SIEM/XDR</li><li>Agent deployment</li><li>Log forwarding</li><li>Endpoint telemetry</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-devops" role="tabpanel" aria-labelledby="tab-devops">
+      <div class="skill-grid">
+        <div class="card skill-card">
+          <h3>CI/CD &amp; version control</h3>
+          <p>Automated validation on every pull request deployment.</p>
+          <ul class="chips"><li>Jenkins</li><li>GitHub Actions</li><li>Git</li><li>Bitbucket</li></ul>
+        </div>
+        <div class="card skill-card">
+          <h3>APIs &amp; databases</h3>
+          <p>REST endpoints validated independently from the UI layer.</p>
+          <ul class="chips"><li>Postman</li><li>REST Assured</li><li>SoapUI</li><li>SQL</li><li>HTML5</li><li>CSS3</li></ul>
+        </div>
+        <div class="card skill-card">
+          <h3>Delivery &amp; defect tracking</h3>
+          <p>Clear plans, sized stories, and defect triage inside the sprint.</p>
+          <ul class="chips"><li>Jira</li><li>Confluence</li><li>Zephyr</li><li>TestRail</li><li>Agile</li><li>Scrum</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience" class="wrap reveal">
+    <p class="kicker">Experience</p>
+    <h2>Where I've worked</h2>
+    <p class="section-lede">From quality audits and instruction in India to enterprise QA automation and systems administration in Canada.</p>
+
+    <div class="timeline">
+      <article class="job">
+        <div class="job-head">
+          <h3>Network &amp; System Administrator — Diploma Candidate</h3>
+          <span class="when">Apr 2026 – Jan 2027</span>
+        </div>
+        <p class="org">Trios College · Toronto, ON</p>
+        <ul>
+          <li>Install, configure, and manage <strong>Windows Server</strong> and Linux enterprise operating systems.</li>
+          <li>Configure <strong>Active Directory</strong>, user permissions, Group Policies, and core network services including <strong>DNS and DHCP</strong>.</li>
+          <li>Designed a secure virtualized security environment on <strong>Hyper-V</strong>, with Kali Linux as the offensive platform and Fedora Workstation as the enterprise endpoint.</li>
+          <li>Deployed a <strong>Wazuh SIEM/XDR</strong> central server stack and remote agents for secure log forwarding and active telemetry streaming to a central dashboard.</li>
+          <li>Design and troubleshoot secure LANs using <strong>Cisco routers and switches</strong>; maintain virtual environments across <strong>VMware and Hyper-V</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>Senior QA Automation Engineer</h3>
+          <span class="when">2024 – 2026</span>
+        </div>
+        <p class="org">UPS Canada · Toronto, ON</p>
+        <ul>
+          <li>Architected and maintained a scalable end-to-end automation framework with <strong>Playwright and TypeScript</strong>, <strong>decreasing regression testing runtime by 40%</strong>.</li>
+          <li>Built automated script suites in <strong>TestComplete</strong> to validate complex desktop functional workflows and UI behaviour, minimizing human oversight error.</li>
+          <li>Integrated test automation into <strong>GitHub Actions and Jenkins CI/CD</strong> workflows, driving automated functional validation on every pull request.</li>
+          <li>Engineered API testing with <strong>Postman</strong> and custom scripts to validate REST endpoints independently from the UI layer.</li>
+          <li>Championed defect triage and product-health tracking in <strong>Jira</strong>, debugging critical race conditions and edge cases with developers.</li>
+          <li>Active in all Agile/Scrum ceremonies — clear test plans, accurately sized stories, rigid definition-of-done criteria.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>QA Test Engineer</h3>
+          <span class="when">2021 – 2023</span>
+        </div>
+        <p class="org">Ameya Cloud Solutions · Mississauga, ON</p>
+        <ul>
+          <li>Authored and executed <strong>500+ manual and automated test scripts</strong> covering web UI, cross-browser performance, and system integration points.</li>
+          <li>Maintained and expanded a shared object repository in <strong>TestComplete</strong> for legacy modules, maximizing reusability and <strong>reducing script maintenance by 25%</strong>.</li>
+          <li>Delivered functional testing metrics and risk assessments ahead of each production launch in 2-week Scrum sprints.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>QA Test Automation Engineer</h3>
+          <span class="when">2018 – 2021</span>
+        </div>
+        <p class="org">Reliance Jio Infocomm Ltd · Mumbai, India</p>
+        <ul>
+          <li>Supported QA oversight on major design-build infrastructure projects.</li>
+          <li>Conducted internal and external audits in accordance with <strong>ISO 9001:2015</strong> standards.</li>
+          <li>Reviewed contractor Quality Management Plans for alignment with project and regulatory requirements.</li>
+          <li>Performed field verifications and compliance inspections across multiple technical and infrastructure disciplines.</li>
+          <li>Prepared audit reports, corrective action tracking logs, and compliance dashboards.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <h3>QA Test Instructor</h3>
+          <span class="when">2010 – 2018</span>
+        </div>
+        <p class="org">SandRiver Technologies Pvt Ltd · Pune, India</p>
+        <ul>
+          <li>Supported QA oversight on major design-build infrastructure projects.</li>
+          <li>Conducted internal and external quality audits in compliance with <strong>ISO 9001:2015</strong> standards.</li>
+          <li>Executed field verifications and compliance inspections across multiple technical disciplines.</li>
+          <li>Prepared detailed audit reports, corrective action tracking logs, and compliance dashboards.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education" class="wrap reveal">
+    <p class="kicker">Education</p>
+    <h2>Education</h2>
+    <div class="edu-grid">
+      <div class="card edu">
+        <p class="deg">Diploma in Network &amp; System Administrator</p>
+        <p class="school">Trios College · Toronto, ON</p>
+        <p class="yr">Apr 2026 – Jan 2027</p>
+      </div>
+      <div class="card edu">
+        <p class="deg">Master of Computer Applications (MCA)</p>
+        <p class="school">Nagpur, India</p>
+        <p class="yr">Graduated 2010</p>
+      </div>
+      <div class="card edu">
+        <p class="deg">Bachelor of Science (B.Sc.)</p>
+        <p class="school">Nagpur, India</p>
+        <p class="yr">Graduated 2007</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <div class="wrap reveal">
+    <div class="contact" id="contact">
+      <h2>Let's build software that ships with confidence.</h2>
+      <p>
+        Whether you need a Playwright framework wired into your pipeline, desktop automation that
+        removes manual regression, or systems monitored end to end — I'd like to hear about it.
+      </p>
+      <div class="cta" style="margin-top:0">
+        <a class="btn btn-primary" href="mailto:thakarmjt@gmail.com">thakarmjt@gmail.com</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/mehul-thakar/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/jtmehul" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn btn-ghost" type="button" id="copyEmail">Copy email address</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> Mehul Thakar · Brampton, Ontario</span>
+    <span>
+      <a href="https://www.linkedin.com/in/mehul-thakar/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/jtmehul" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="mailto:thakarmjt@gmail.com">Email</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+  // Theme: remember the visitor's choice, default to their system setting.
+  (function () {
+    var root = document.documentElement;
+    var saved = null;
+    try { saved = localStorage.getItem("mt-theme"); } catch (e) {}
+    if (saved) {
+      root.setAttribute("data-theme", saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      root.setAttribute("data-theme", "dark");
+    }
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("mt-theme", next); } catch (e) {}
+    });
+  })();
+
+  // Skills tabs
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        tabs.forEach(function (t) {
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          document.getElementById(t.getAttribute("aria-controls"))
+            .classList.toggle("active", t === tab);
+        });
+      });
+    });
+  })();
+
+  // Reveal sections as they scroll into view
+  (function () {
+    var items = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
+  // Copy email
+  document.getElementById("copyEmail").addEventListener("click", function () {
+    var btn = this;
+    var done = function () {
+      btn.textContent = "Copied ✓";
+      setTimeout(function () { btn.textContent = "Copy email address"; }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText("thakarmjt@gmail.com").then(done, done);
+    } else {
+      done();
+    }
+  });
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

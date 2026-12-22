@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehul Thakar — QA Automation Engineer &amp; System Administrator</title>
+<meta name="description" content="Mehul Thakar is a QA Automation Engineer and System Administrator in Brampton, Ontario — Playwright, TestComplete, CI/CD, Windows Server, Linux, Hyper-V/VMware, and Wazuh SIEM/XDR.">
+<meta name="author" content="Mehul Thakar">
+<meta property="og:title" content="Mehul Thakar — QA Automation Engineer &amp; System Administrator">
+<meta property="og:description" content="Playwright &amp; TestComplete automation, CI/CD quality gates, Windows Server, Linux, virtualization, and Wazuh SIEM/XDR.">
+<meta property="og:type" content="profile">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Mehul Thakar","jobTitle":"QA Automation Engineer and System Administrator","email":"mailto:thakarmjt@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Brampton","addressRegion":"ON","addressCountry":"CA"},"url":"https://jtmehul.github.io","sameAs":["https://github.com/jtmehul","https://www.linkedin.com/in/mehul-thakar/"]}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EMT%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f4f6f7; --surface:#ffffff; --surface-2:#edf3f2;
+    --text:#152120; --muted:#5a6a67; --line:#dce5e2;
+    --accent:#0f766e; --accent-2:#0b4f4a; --accent-soft:#d9efec; --gold:#c08a2d;
+    --shadow:0 14px 36px rgba(15,60,55,.09);
+  }
+  [data-theme="dark"]{
+    --bg:#0d1514; --surface:#15201e; --surface-2:#1a2926;
+    --text:#edf5f3; --muted:#a7bab5; --line:#263a36;
+    --accent:#2dd4bf; --accent-2:#5eead4; --accent-soft:#123b36; --gold:#e3b45c;
+    --shadow:0 14px 36px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.55;
+    font-family:Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased; transition:background .25s ease,color .25s ease;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1080px,calc(100% - 36px)); margin-inline:auto}
+
+  /* Top bar */
+  .topbar{display:flex; justify-content:flex-end; padding:16px 0 0}
+  .icon-btn{
+    border:1px solid var(--line); background:var(--surface); color:var(--text);
+    width:40px; height:40px; border-radius:12px; cursor:pointer; font-size:17px;
+  }
+  .icon-btn:hover{border-color:var(--accent)}
+
+  /* Header card */
+  .head{
+    margin-top:10px; background:var(--surface); border:1px solid var(--line);
+    border-radius:22px; box-shadow:var(--shadow); padding:clamp(24px,4vw,38px);
+    position:relative; overflow:hidden;
+  }
+  .head::before{
+    content:""; position:absolute; inset:0 auto 0 0; width:6px;
+    background:linear-gradient(180deg,var(--accent),var(--gold));
+  }
+  h1{font-size:clamp(34px,5.5vw,52px); line-height:1.05; letter-spacing:-.035em; margin:0}
+  h1 .grad{background:linear-gradient(92deg,var(--accent),var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent}
+  .role{font-size:clamp(17px,2.4vw,21px); font-weight:750; color:var(--accent-2); margin:6px 0 12px}
+  .summary{color:var(--muted); max-width:82ch; margin:0; font-size:15.5px}
+  .summary strong{color:var(--text)}
+  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:20px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:12px;
+    font-weight:700; font-size:14.5px; border:1px solid transparent; cursor:pointer;
+    transition:transform .15s ease;
+  }
+  .btn:hover{text-decoration:none; transform:translateY(-2px)}
+  .btn-primary{background:var(--accent); color:#fff}
+  [data-theme="dark"] .btn-primary{color:#06231f}
+  .btn-ghost{background:var(--surface); color:var(--text); border-color:var(--line)}
+  .btn svg{width:16px; height:16px; flex:none}
+  .meta{display:flex; flex-wrap:wrap; gap:6px 22px; margin-top:16px; color:var(--muted); font-size:14px; font-weight:600}
+
+  /* Highlight strip */
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px}
+  .stat{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px 20px; box-shadow:var(--shadow)}
+  .stat b{font-size:26px; letter-spacing:-.03em; color:var(--accent-2)}
+  .stat span{display:block; font-size:13px; color:var(--muted); font-weight:600; line-height:1.45}
+  @media(max-width:700px){.stats{grid-template-columns:1fr}}
+
+  /* Two-column body */
+  .cols{display:grid; grid-template-columns:1.9fr 1fr; gap:14px; margin-top:14px; align-items:start}
+  @media(max-width:860px){.cols{grid-template-columns:1fr}}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); padding:24px 26px}
+  .card + .card{margin-top:14px}
+  h2{
+    font-size:13px; font-weight:850; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 16px; display:flex; align-items:center; gap:10px;
+  }
+  h2::after{content:""; flex:1; height:1px; background:var(--line)}
+
+  /* Experience */
+  .job{padding:0 0 18px; margin-bottom:18px; border-bottom:1px solid var(--line)}
+  .job:last-child{border-bottom:0; padding-bottom:2px; margin-bottom:0}
+  .job-head{display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:4px 14px}
+  .job h3{margin:0; font-size:16.5px; letter-spacing:-.015em}
+  .when{font-size:12.5px; font-weight:800; color:var(--accent-2); background:var(--accent-soft); padding:3px 10px; border-radius:999px; white-space:nowrap}
+  .org{color:var(--muted); font-weight:650; font-size:14px; margin:2px 0 8px}
+  .job ul{margin:0; padding-left:18px; color:var(--muted); font-size:14.5px; display:grid; gap:4px}
+  .job li::marker{color:var(--accent)}
+  .job strong{color:var(--text)}
+
+  /* Sidebar */
+  .group{margin-bottom:16px}
+  .group:last-child{margin-bottom:2px}
+  .group h3{margin:0 0 8px; font-size:14.5px}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:0; padding:0}
+  .chips li{padding:4px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); font-size:12.5px; font-weight:650}
+  .edu{padding:0 0 12px; margin-bottom:12px; border-bottom:1px solid var(--line)}
+  .edu:last-child{border-bottom:0; padding-bottom:2px; margin-bottom:0}
+  .edu b{display:block; font-size:14.5px; line-height:1.4}
+  .edu span{color:var(--muted); font-size:13.5px}
+  .edu .yr{display:block; color:var(--accent-2); font-weight:800; font-size:12.5px; margin-top:2px}
+
+  footer{padding:22px 0 34px; color:var(--muted); font-size:13.5px}
+  .foot{display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 22px}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:3px; border-radius:6px}
+
+  /* Print: fits about 2 pages */
+  @media print{
+    @page{margin:14mm}
+    body{background:#fff; color:#111; font-size:12.5px}
+    .topbar,.actions{display:none !important}
+    .wrap{width:100%}
+    .head,.card,.stat{box-shadow:none; border-color:#ccc; break-inside:avoid}
+    .head{padding:18px 20px; margin-top:0}
+    h1{font-size:32px}
+    .cols{grid-template-columns:1.9fr 1fr}
+    .card{padding:16px 18px}
+    .job ul{font-size:12.5px}
+    a{color:#111}
+    footer{padding:12px 0 0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+  </div>
+
+  <!-- Header -->
+  <header class="head">
+    <h1>Mehul <span class="grad">Thakar</span></h1>
+    <p class="role">QA Automation Engineer &amp; System Administrator</p>
+    <p class="summary">
+      Result-driven QA Automation Engineer and System Administrator who builds
+      <strong>Playwright</strong> and <strong>TestComplete</strong> automation frameworks wired into
+      <strong>Jenkins / GitHub Actions CI/CD</strong>, and administers the systems underneath —
+      <strong>Windows Server, Active Directory, Linux, Hyper-V/VMware</strong>, and
+      <strong>Wazuh SIEM/XDR</strong> monitoring — in fast-paced Agile/Scrum teams.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:thakarmjt@gmail.com">Email me</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/mehul-thakar/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24V8.16zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.41 0-2.78 1.88-2.78 3.82V23H8.34V8.16z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn btn-ghost" href="https://github.com/jtmehul" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <button class="btn btn-ghost" type="button" onclick="window.print()">Download / print PDF</button>
+    </div>
+    <div class="meta">
+      <span>Brampton, ON, Canada</span>
+      <span><a href="mailto:thakarmjt@gmail.com">thakarmjt@gmail.com</a></span>
+      <span><a href="https://www.linkedin.com/in/mehul-thakar/" target="_blank" rel="noopener">linkedin.com/in/mehul-thakar</a></span>
+      <span><a href="https://github.com/jtmehul" target="_blank" rel="noopener">github.com/jtmehul</a></span>
+    </div>
+  </header>
+
+  <!-- Highlights -->
+  <div class="stats">
+    <div class="stat"><b>40%</b><span>faster regression runs — Playwright + TypeScript framework at UPS Canada</span></div>
+    <div class="stat"><b>500+</b><span>manual &amp; automated test scripts authored and executed at Ameya Cloud Solutions</span></div>
+    <div class="stat"><b>25%</b><span>less script maintenance via a shared TestComplete object repository</span></div>
+  </div>
+
+  <div class="cols">
+    <!-- Experience -->
+    <main class="card">
+      <h2>Experience</h2>
+
+      <article class="job">
+        <div class="job-head"><h3>Network &amp; System Administrator — Diploma Candidate</h3><span class="when">Apr 2026 – Jan 2027</span></div>
+        <p class="org">Trios College · Toronto, ON</p>
+        <ul>
+          <li>Configure <strong>Windows Server</strong> and Linux, <strong>Active Directory</strong>, Group Policy, user permissions, <strong>DNS/DHCP</strong>.</li>
+          <li>Built a secure virtualized lab on <strong>Hyper-V/VMware</strong> — Kali Linux offensive platform, Fedora enterprise endpoint.</li>
+          <li>Deployed <strong>Wazuh SIEM/XDR</strong> central stack with endpoint agents for log forwarding and telemetry; design/troubleshoot <strong>Cisco</strong> LANs.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>Senior QA Automation Engineer</h3><span class="when">2024 – 2026</span></div>
+        <p class="org">UPS Canada · Toronto, ON</p>
+        <ul>
+          <li>Architected a scalable <strong>Playwright + TypeScript</strong> end-to-end framework, <strong>cutting regression runtime by 40%</strong>.</li>
+          <li>Built <strong>TestComplete</strong> suites validating complex desktop workflows and UI behaviour.</li>
+          <li>Integrated automation into <strong>GitHub Actions &amp; Jenkins CI/CD</strong> — functional validation on every pull request; API testing via <strong>Postman</strong>.</li>
+          <li>Led defect triage and product-health tracking in <strong>Jira</strong> within Agile/Scrum ceremonies.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>QA Test Engineer</h3><span class="when">2021 – 2023</span></div>
+        <p class="org">Ameya Cloud Solutions · Mississauga, ON</p>
+        <ul>
+          <li>Authored and executed <strong>500+ test scripts</strong> — web UI, cross-browser, and system integration.</li>
+          <li>Expanded a shared <strong>TestComplete</strong> object repository, <strong>reducing script maintenance by 25%</strong>; delivered risk assessments each sprint.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>QA Test Automation Engineer</h3><span class="when">2018 – 2021</span></div>
+        <p class="org">Reliance Jio Infocomm Ltd · Mumbai, India</p>
+        <ul>
+          <li>QA oversight on design-build infrastructure projects; internal/external <strong>ISO 9001:2015</strong> audits.</li>
+          <li>Reviewed contractor Quality Management Plans; field verifications, audit reports, and compliance dashboards.</li>
+        </ul>
+      </article>
+
+      <article class="job">
+        <div class="job-head"><h3>QA Test Instructor</h3><span class="when">2010 – 2018</span></div>
+        <p class="org">SandRiver Technologies Pvt Ltd · Pune, India</p>
+        <ul>
+          <li>QA oversight and <strong>ISO 9001:2015</strong> quality audits, compliance inspections, and corrective-action reporting.</li>
+        </ul>
+      </article>
+    </main>
+
+    <!-- Sidebar -->
+    <aside>
+      <div class="card">
+        <h2>Skills</h2>
+        <div class="group">
+          <h3>QA Automation</h3>
+          <ul class="chips"><li>Playwright</li><li>TestComplete</li><li>Selenium</li><li>Regression</li><li>BDD / TDD</li><li>Manual testing</li></ul>
+        </div>
+        <div class="group">
+          <h3>Systems &amp; Networks</h3>
+          <ul class="chips"><li>Windows Server</li><li>Active Directory</li><li>Group Policy</li><li>DNS / DHCP</li><li>Cisco LAN</li><li>Hyper-V</li><li>VMware</li></ul>
+        </div>
+        <div class="group">
+          <h3>Security &amp; Linux</h3>
+          <ul class="chips"><li>Wazuh SIEM/XDR</li><li>Kali Linux</li><li>Fedora Linux</li></ul>
+        </div>
+        <div class="group">
+          <h3>CI/CD, APIs &amp; Tools</h3>
+          <ul class="chips"><li>Jenkins</li><li>GitHub Actions</li><li>Git</li><li>Postman</li><li>REST Assured</li><li>SoapUI</li><li>SQL</li><li>Jira</li><li>Confluence</li><li>Zephyr</li><li>TestRail</li></ul>
+        </div>
+        <div class="group">
+          <h3>Languages &amp; Process</h3>
+          <ul class="chips"><li>TypeScript</li><li>JavaScript</li><li>HTML5</li><li>CSS3</li><li>Agile / Scrum</li><li>ISO 9001:2015</li></ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Education</h2>
+        <div class="edu">
+          <b>Diploma, Network &amp; System Administrator</b>
+          <span>Trios College · Toronto, ON</span>
+          <span class="yr">Apr 2026 – Jan 2027</span>
+        </div>
+        <div class="edu">
+          <b>Master of Computer Applications (MCA)</b>
+          <span>Nagpur, India</span>
+          <span class="yr">2010</span>
+        </div>
+        <div class="edu">
+          <b>Bachelor of Science (B.Sc.)</b>
+          <span>Nagpur, India</span>
+          <span class="yr">2007</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="foot">
+      <span>© <span id="year">2026</span> Mehul Thakar · Brampton, Ontario</span>
+      <span>
+        <a href="https://www.linkedin.com/in/mehul-thakar/" target="_blank" rel="noopener">LinkedIn</a> ·
+        <a href="https://github.com/jtmehul" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:thakarmjt@gmail.com">thakarmjt@gmail.com</a>
+      </span>
+    </div>
+  </footer>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement, saved = null;
+    try { saved = localStorage.getItem("mt-theme"); } catch (e) {}
+    if (saved) root.setAttribute("data-theme", saved);
+    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+      root.setAttribute("data-theme", "dark");
+    document.getElementById("themeToggle").addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("mt-theme", next); } catch (e) {}
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
